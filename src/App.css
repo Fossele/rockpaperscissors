@@ -1,5 +1,6 @@
 body {
   color: white;
+  min-width: 700px;
 }
 
 * {
@@ -9,32 +10,32 @@ body {
 }
 
 #root {
-   background-image: repeating-radial-gradient(circle at 50%, hsl(214, 47%, 23%),  hsl(237, 49%, 15%)); 
+  background-image: repeating-radial-gradient(circle at 50%, hsl(214, 47%, 23%), hsl(237, 49%, 15%));
   width: 100%;
-  min-height: 900px;
+  height: 100vh;
 }
 
-.container{
+.container {
   margin: 0 auto;
-
   width: 80%;
+  height: inherit;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: space-between;
 }
 
-.container button{
-background-color: grey;
-border: none;
+.container button {
+  background-color: inherit;
+  border: none;
 }
 
 
 .main {
-
   width: 45%;
   height: 45%;
-  background-color: grey;
-
+  background-color: inherit;
+  margin-top: 100px;
 }
 
 
@@ -100,7 +101,7 @@ border: none;
   justify-content: space-between;
   padding: 2px 12px;
   align-items: center;
-  width: 90%;
+  width: 100%;
   height: 120px;
 
 }
@@ -136,9 +137,15 @@ border: none;
 }
 
 .showrule {
-  background-color: white;
+   background-color: white;
   z-index: 3;
   position: absolute;
+   position: fixed;
+  width: 300px;
+  height: 260px;
+   
+
+ 
   top: 30%;
   left: 40%;
 
@@ -146,19 +153,69 @@ border: none;
 
 }
 
-
-
-.image {
-  position: relative;
-
+.state1 {
+  background-image: url("./assets/images/bg-triangle.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  position: fixed;
+  width: 400px;
+  height: 400px;
 }
 
-.rules {
+.state2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 400px;
+}
+
+.vertice1,
+.vertice2,
+.vertice3 {
+  position: absolute;
+}
+
+.vertice1 {
+  top: 0;
+  left: 0;
+}
+
+.vertice2 {
+  top: 0;
+  right: 0;
+}
+
+.vertice3 {
+  bottom: 0;
+  right: 137px;
+}
+
+
+button.rules {
   color: white;
   background-color: green;
+
 }
 
-.edge{
-  position: fixed;
-  bottom: 0;
+button.rules_btn {
+  color: white;
+  background-color: inherit;
+  padding: 10px;
+  border: 1px solid white;
+  border-radius: 10px;
+  
+}
+
+button.edge {
+
+  align-self: flex-end;
+}
+
+.player {
+  display: flex;
+  flex-direction: column;
+}
+
+.player p {
+  text-align: center;
 }

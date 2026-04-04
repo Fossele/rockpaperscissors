@@ -12,8 +12,13 @@ import { useEffect } from "react"
 function Score_board({ playerScore }) {
   return (
     <div className='box'>
-      <div className='option'><img src={logo} alt='Error' /></div>
-      <div className='scoreBox'><p className='scoreText'>Score</p> <p className="score">{playerScore}</p> </div>
+      <div className='option'>
+        <img src={logo} alt='Error' />
+      </div>
+      <div className='scoreBox'>
+        <p className='scoreText'>Score</p>
+        <p className="score">{playerScore}</p>
+      </div>
     </div>
   )
 }
@@ -21,6 +26,7 @@ function Score_board({ playerScore }) {
 function Rules() {
   return (
     <div className='showrule'>
+      <p>RULES</p>
       <img src={rules} alt='error' />
     </div>
   )
@@ -28,19 +34,25 @@ function Rules() {
 
 function Paper() {
   return (
-    <div className='paper'><img src={paper} /></div>
+    <div className='paper'>
+      <img src={paper} />
+    </div>
   )
 }
 
 function Rock() {
   return (
-    <div className='rock'><img src={rock} /></div>
+    <div className='rock'>
+      <img src={rock} />
+    </div>
   )
 }
 
 function Scissors() {
   return (
-    <div className='scissors' ><img src={scissor} /></div>
+    <div className='scissors'>
+      <img src={scissor} />
+    </div>
   )
 }
 
@@ -53,23 +65,34 @@ const Option = ({ setPlayerChoice, setRound, round, playerChoice, computerChoice
     "paper": <Paper />
   }
 
+
+
   {
     if (play) {
-      return (<div>
-        <img src={triangle} className='image' />
-        <button onClick={() => { setPlayerChoice("scissors"); setRound(round + 1); setPlay(false) }}> <Scissors /></button>
-        <button onClick={() => { setPlayerChoice("rock"); setRound(round + 1); setPlay(false) }}><Rock /></button>
-        <button onClick={() => { setPlayerChoice("paper"); setRound(round + 1); setPlay(false) }}><Paper /></button>
+      return (<div className='state1'>
+
+        <button className='vertice1' onClick={() => { setPlayerChoice("scissors"); setRound(round + 1); setPlay(false) }}>
+          <Scissors />
+        </button>
+        <button className='vertice2' onClick={() => { setPlayerChoice("rock"); setRound(round + 1); setPlay(false) }}>
+          <Rock />
+        </button>
+        <button className='vertice3' onClick={() => { setPlayerChoice("paper"); setRound(round + 1); setPlay(false) }}>
+          <Paper />
+        </button>
       </div>)
     } else return (
-      <div>
-        <div>{gameObj[playerChoice]}<p>player: {playerChoice}</p></div>
-
-        <div>{gameObj[computerChoice]}<p>Computer: {computerChoice}</p></div>
-        <div className='rules'>{result}</div>
-        <div className='rules'>round: {round}</div>
-
-        <button className='rules' onClick={() => { setPlay(true); }}>Play Again</button>
+      <div className='state2'>
+        <div className='player'>
+          <p>You Picked</p>{gameObj[playerChoice]}
+        </div>
+        <div>
+          <div className='rules'>{result}</div>
+          <button className='rules' onClick={() => { setPlay(true); }}>Play Again</button>
+        </div>
+        <div className='player'>
+          <p>The House Picked</p>{gameObj[computerChoice]}
+        </div>
       </div>)
   }
 
@@ -79,7 +102,6 @@ const Option = ({ setPlayerChoice, setRound, round, playerChoice, computerChoice
 const Game = () => {
   const [showRule, setShowRule] = useState(false);
   const [playerChoice, setPlayerChoice] = useState("");
-
   const [computerScore, setComputerScore] = useState(0);
   const [playerScore, setPlayerScore] = useState(0);
   const [round, setRound] = useState(0);
@@ -94,7 +116,7 @@ const Game = () => {
     let computerChoiceIndex = Math.floor(Math.random() * 3);
     computerChoice = option[computerChoiceIndex];
 
-   // console.log(computerChoiceIndex + "Computer: " + computerChoice + " Player: " + playerChoice)
+    // console.log(computerChoiceIndex + "Computer: " + computerChoice + " Player: " + playerChoice)
 
     if (playerChoice == "paper" && computerChoice == "rock") {
       setPlayerScore(playerScore + 1);
@@ -146,10 +168,10 @@ const Game = () => {
 
         {showRule && <Rules />}
 
-      
+
       </div>
 
-     <button className='rules edge' onClick={() => { setShowRule(!showRule) }}>Rules</button>
+      <button className='rules_btn edge' onClick={() => { setShowRule(!showRule) }}>Rules</button>
     </div>
   )
 }
